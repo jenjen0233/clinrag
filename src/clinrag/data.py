@@ -6,8 +6,7 @@ import re
 
 
 def clean_text(text: str) -> str:
-    """TODO: one-line description."""
-    # TODO: fix "HISTORY:," quirks and collapse extra whitespace
+    """fix "HISTORY:," quirks and collapse extra whitespace"""
     text = re.sub(r":\s*,", ":", text)
     return re.sub(r"\s+", " ", text).strip()
 
