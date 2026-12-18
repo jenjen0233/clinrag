@@ -1,8 +1,8 @@
 """Load and clean MTSamples clinical notes."""
+import re
 from pathlib import Path
 
 import pandas as pd
-import re
 
 
 def clean_text(text: str) -> str:
