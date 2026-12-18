@@ -1,4 +1,5 @@
 """Load and clean MTSamples clinical notes."""
+
 import re
 from pathlib import Path
 
@@ -18,6 +19,8 @@ def load_notes(path: Path) -> pd.DataFrame:
             f"Can't find {path}. Download mtsamples.csv from Kaggle"
         )
     df = pd.read_csv(path)
-    df['medical_specialty'] = df['medical_specialty'].str.strip()
-    df = df.dropna(subset=['transcription'])
+    df["medical_specialty"] = df["medical_specialty"].str.strip()
+    df = df.dropna(subset=["transcription"])
+    has_text = df["transcription"].str.strip() != ""
+    df = df[has_text]
     return df
